@@ -1,0 +1,64 @@
+body{
+    background-color: rgb(207, 205, 205);
+}
+
+.main-card{
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border: 1px solid rgb(207, 205, 205);
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+    border-radius: 10px;
+    width: 40%;
+    height : auto;
+    position: absolute;
+    top: 13rem;
+    left: 32rem;
+}
+.sub-div{
+    padding: 1.5rem 3rem 3rem 2rem;
+}
+.main-card h3{
+    text-align: center;
+    font-size: 2rem;
+    word-wrap: break-word;
+    margin-bottom: 2rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.main-card ul{
+    list-style: none;
+    position: relative;
+    right : 1rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+.main-card li{
+    padding: 0.7rem;
+}
+.main-card label{
+    margin-left: 0.5rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.main-card button{
+    width: 100%;
+    height : auto;
+    color: white;
+    font-size: 1.5rem;
+    background-color: rgb(152, 109, 191);
+    cursor: pointer;
+    border: 0.5px solid  rgb(152, 109, 191);;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;      
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    
+}
+.main-card button:hover{
+    background-color: blueviolet;
+    
+}
+.hidden{
+    display: none;
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Quiz App</title>
+</head>
+<body>
+    <div class="main-card">
+        <div class="sub-div">
+            <h3></h3>
+            <ul>
+                <li><input type="radio" name="mcqs" id="a"/><label for="a"></label></li>
+                <li><input type="radio" name="mcqs" id="b"/><label for="b"></label></li>
+                <li><input type="radio" name="mcqs" id="c"/><label for="c"></label></li>
+                <li><input type="radio" name="mcqs" id="d"/><label for="d"></label></li>
+            </ul>
+        </div>
+        <button class="btn" onclick=nextQ()>Submit</button>
+    </div>
+    <script src="data.js"></script>
+    <script>
+        let index = 0;
+        let correct = 0;
+        let total = quizData.length;
+        let flag = true;
+
+        const nextQ = () => {
+            
+            if(index < total){
+                const user_ans = document.querySelector("input[name='mcqs']:checked");
+                if(user_ans === null){
+                    alert("Please select an option, then submit!");
+                    return;
+                }
+                user_ans.checked = false;
+                if(user_ans.id === quizData[index].correct){
+                    correct++;
+                }
+                index++;
+                if(index === total){
+                    index++;
+                    renderSubmit();
+                    return;
+                }
+                render();
+            }
+            else if(index === total){
+                    index++;
+                    renderSubmit();
+            }
+            else if(index === total + 1){
+                index = 0;
+                correct = 0;
+                render();
+            }
+
+        }
+        const render = () => {
+            if(flag === false){
+                document.querySelector("ul").classList.remove("hidden");
+                document.querySelector("button").innerHTML = "Submit";
+                flag = true;
+            }
+            document.querySelector("h3").innerHTML = quizData[index].question;
+            document.querySelectorAll("label")[0].innerHTML = quizData[index].a;
+            document.querySelectorAll("label")[1].innerHTML = quizData[index].b;
+            document.querySelectorAll("label")[2].innerHTML = quizData[index].c;
+            document.querySelectorAll("label")[3].innerHTML = quizData[index].d;
+        }
+        render();
+        const renderSubmit = () => {
+            document.querySelector("h3").innerHTML = "You answered "+ correct +"/"+total+" questions correctly!";
+            document.querySelector("ul").classList.add("hidden");
+            flag = false;
+            document.querySelector("button").innerHTML = "Retry!";
+        }
+        
+    </script>
+</body>
+</html>
